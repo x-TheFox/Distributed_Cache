@@ -1,8 +1,8 @@
 # Distributed Cache Platform
 
-An in-memory cache server in C++20: a lock-striped store with SLRU/LFU eviction, served over RESP and gRPC, with
-Prometheus metrics and a Next.js dashboard. It runs as a single node. The building blocks for sharding and replication
-are written and unit-tested, but not connected to the server yet.
+An in-memory cache server in C++20: a lock-striped store served over RESP and gRPC, with
+Prometheus metrics and a Next.js dashboard. It runs as a single node. The building blocks for eviction, sharding and
+replication are written and unit-tested, but not connected to the server yet.
 
 ## Status (portfolio snapshot)
 
@@ -13,7 +13,7 @@ Single-node cache server. "Library" means implemented and unit-tested, but not u
 | RESP + gRPC server | In the server | RESP supports `GET` and `SET` only; gRPC has no TLS or authentication |
 | Storage | In the server | Lock-striped store; every `GET` takes its stripe's exclusive lock to update usage counts |
 | Metrics | In the server | Prometheus endpoint |
-| TTL + SLRU/LFU eviction | In the store | RESP cannot set a TTL; each eviction scans every key |
+| TTL + SLRU/LFU eviction | Library | The server sets no size limit, so it never evicts; RESP cannot set a TTL; each eviction scans every key |
 | Request coalescing | Library | Merges concurrent requests for one key |
 | Hash ring + shard router | Library | Requests are not routed between nodes |
 | Replication + log | Library | Tracks acknowledgements; the log is in memory and nothing is sent to replicas |
